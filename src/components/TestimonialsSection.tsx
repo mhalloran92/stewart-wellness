@@ -5,25 +5,25 @@ import { Badge } from "@/components/ui/badge";
 const testimonials = [
   {
     quote:
-      "Three weeks in and the chronic lower back pain I'd dealt with for years is almost completely gone.",
-    name: "Sarah",
-    detail: "34, Marketing Director",
-    tag: "Lower back pain · 6 weeks",
+      "I came in for back pain and left with a whole new outlook on my health. Dr. Stewart didn't just treat the pain — he explained what was causing it and how to fix it naturally.",
+    name: "James R.",
+    detail: "Pittsburgh",
+    tag: "Back pain · Chiropractic care",
     featured: true,
   },
   {
     quote:
-      "Dr. Jeffery Kamzik gave me a clear plan from day one. No guesswork, just steady improvement.",
-    name: "Mark",
-    detail: "42, Software Engineer",
-    tag: "Neck & shoulder pain · 8 visits",
+      "The nutritional guidance combined with adjustments made a huge difference. I've tried other chiropractors but the whole-body approach here is different.",
+    name: "Maria T.",
+    detail: "Pittsburgh",
+    tag: "Nutritional wellness · Chiropractic care",
   },
   {
     quote:
-      "I can finally sit through a full workday without pain. Should have come here months ago.",
-    name: "Elena",
-    detail: "29, Financial Analyst",
-    tag: "Desk-related tension · 4 weeks",
+      "I was skeptical about chiropractic care but after my first few visits I was a believer. No more relying on pain medication just to get through the day.",
+    name: "David K.",
+    detail: "Pittsburgh",
+    tag: "Pain relief · Natural care",
   },
 ];
 

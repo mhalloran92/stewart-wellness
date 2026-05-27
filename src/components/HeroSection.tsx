@@ -1,10 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { scrollToSection } from "@/lib/scroll-to-section";
 import { ArrowRight } from "lucide-react";
-import CalendlyPopupButton from "./calendly/CalendlyPopupButton";
 import { siteConfig } from "@/config/site-config";
+import { useBookingModal } from "@/contexts/BookingModalContext";
 
 export default function HeroSection() {
+  const { openModal } = useBookingModal();
   return (
     <section
       id="hero"
@@ -13,11 +14,11 @@ export default function HeroSection() {
       {/* Background Image */}
       <div className="absolute inset-0 -z-10">
         <img
-          src={siteConfig.author.image}
-          alt={siteConfig.author.name}
+          src="https://images.unsplash.com/photo-1700142360825-d21edc53c8db?auto=format&fit=crop&w=1920&q=80"
+          alt="Stewart Wellness Center treatment room"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-black/50" />
+        <div className="absolute inset-0 bg-black/45" />
       </div>
 
       {/* Gradient overlay */}
@@ -28,22 +29,18 @@ export default function HeroSection() {
 
       <div className="container relative z-10 text-center max-w-3xl animate-fade-in">
         <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] mb-6">
-          End the Pain.
+          Feel Better.
           <br />
-          <span className="text-primary">Restore Your Movement.</span>
+          <span className="text-primary">Live Naturally.</span>
         </h1>
-        <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto mb-3">
-          {siteConfig.description}
-        </p>
-        <p className="text-sm text-muted-foreground max-w-xl mx-auto mb-10">
-          Built for busy professionals who need clear plans, predictable progress, and respect for
-          their time in {siteConfig.location.city}.
+        <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto mb-10">
+          Stewart Wellness Center offers chiropractic and nutritional care focused on natural, drug-free solutions for lasting relief.
         </p>
         <div className="flex flex-col sm:inline-flex sm:flex-row sm:items-center sm:justify-center gap-3 sm:gap-4">
           <Button
             size="lg"
             className="hover-scale text-base px-8 py-6 h-auto"
-            onClick={() => scrollToSection("services")}
+            onClick={openModal}
           >
             Book Your Appointment
           </Button>

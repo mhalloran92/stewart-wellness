@@ -5,11 +5,14 @@ import TrustSection from "@/components/TrustSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import LogisticsSection from "@/components/LogisticsSection";
 import FinalCTA from "@/components/FinalCTA";
+import BookingModal from "@/components/BookingModal";
+import { BookingModalProvider } from "@/contexts/BookingModalContext";
 import { siteConfig } from "@/config/site-config";
 
 const Index = () => {
   return (
-    <>
+    <BookingModalProvider>
+      <BookingModal />
       <StickyHeader />
       <main>
         <HeroSection />
@@ -45,7 +48,7 @@ const Index = () => {
           </div>
         </div>
       </footer>
-    </>
+    </BookingModalProvider>
   );
 };
 

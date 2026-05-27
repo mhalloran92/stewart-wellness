@@ -12,13 +12,13 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { User as UserIcon, LogOut, LayoutDashboard } from "lucide-react";
-import CalendlyPopupButton from "./calendly/CalendlyPopupButton";
-
 import { siteConfig } from "@/config/site-config";
+import { useBookingModal } from "@/contexts/BookingModalContext";
 
 export default function StickyHeader() {
   const [scrolled, setScrolled] = useState(false);
   const { user, role, avatarUrl, signOut } = useAuth();
+  const { openModal } = useBookingModal();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -110,11 +110,13 @@ export default function StickyHeader() {
               </Button>
             </Link>
           )}
-          <CalendlyPopupButton 
-            text="Book"
+          <Button
             size="sm"
             className="hover-scale focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          />
+            onClick={openModal}
+          >
+            Book
+          </Button>
         </div>
       </div>
     </header>

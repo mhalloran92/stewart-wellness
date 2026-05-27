@@ -47,10 +47,15 @@ const CalendlyInline: React.FC<CalendlyInlineProps> = ({
   }, [isLoaded, url, prefill?.name, prefill?.email, prefill?.phone, prefill?.customAnswers, formatCalendlyUrl]);
 
   return (
-    <div 
-      ref={containerRef} 
-      className="calendly-inline-widget w-full h-full"
-      style={{ minWidth: "320px", minHeight: "500px" }}
+    <div
+      ref={containerRef}
+      className="calendly-inline-widget scrollbar-hide"
+      style={{
+        width: "100%",
+        height: "100%",
+        minHeight: "unset",
+        scrollbarWidth: "none",
+      }}
     />
   );
 };
